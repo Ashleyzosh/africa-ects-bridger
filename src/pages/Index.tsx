@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { GradeConverter } from '@/components/GradeConverter';
 import { ECTSReference } from '@/components/ECTSReference';
 import { CumulativeGPACalculator } from '@/components/CumulativeGPACalculator';
@@ -21,6 +21,14 @@ const Index = () => {
   const converterRef = useRef<HTMLDivElement>(null);
   const howItWorksRef = useRef<HTMLDivElement>(null);
   const ectsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!window.location.hash) return;
+    const targetId = window.location.hash.slice(1);
+    window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }, []);
 
   const scrollToConverter = () => {
     converterRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -54,12 +62,12 @@ const Index = () => {
       <ValueProposition />
 
       {/* How It Works */}
-      <div ref={howItWorksRef}>
+      <div ref={howItWorksRef} id="how-it-works" className="scroll-mt-16">
         <HowItWorks />
       </div>
 
       {/* Main Converter Tool */}
-      <section ref={converterRef} id="converter" className="py-16 bg-card border-y border-border">
+      <section ref={converterRef} id="converter" className="py-16 bg-card border-y border-border scroll-mt-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">

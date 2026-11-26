@@ -12,7 +12,7 @@ interface PDFExportOptions {
 /**
  * Generates a branded PDF certificate for grade conversion results
  */
-export function generateGradeConversionPDF(options: PDFExportOptions): void {
+export function generateGradeConversionPDF(options: PDFExportOptions): string {
   const { result, universityName, countryName, studentGrade, generatedDate = new Date() } = options;
   
   const doc = new jsPDF({
@@ -237,6 +237,7 @@ export function generateGradeConversionPDF(options: PDFExportOptions): void {
   // Save the PDF
   const fileName = `ECTS_Conversion_${result.ectsLetter}_${Date.now()}.pdf`;
   doc.save(fileName);
+  return fileName;
 }
 
 /**
@@ -250,7 +251,7 @@ export function generateCumulativeGPAPDF(options: {
   universityName: string;
   countryName: string;
   programYears: number;
-}): void {
+}): string {
   const { results, averageNumeric, letterGrade, classification, universityName, countryName, programYears } = options;
   
   const doc = new jsPDF({
@@ -380,5 +381,7 @@ export function generateCumulativeGPAPDF(options: {
   doc.setFontSize(8);
   doc.text('gradestoects.blshub.com', margin, pageHeight - 3);
 
-  doc.save(`Cumulative_ECTS_GPA_${letterGrade}_${Date.now()}.pdf`);
+  const fileName = `Cumulative_ECTS_GPA_${letterGrade}_${Date.now()}.pdf`;
+  doc.save(fileName);
+  return fileName;
 }

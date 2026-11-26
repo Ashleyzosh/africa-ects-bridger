@@ -52,6 +52,11 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
+                <a href="/university-matcher" className="text-muted-foreground hover:text-primary transition-colors">
+                  German University Matcher
+                </a>
+              </li>
+              <li>
                 <a href="#cumulative" className="text-muted-foreground hover:text-primary transition-colors">
                   Cumulative GPA Calculator
                 </a>
