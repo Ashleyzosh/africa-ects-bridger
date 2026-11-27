@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, RotateCcw, FileDown } from "lucide-react";
 import { generateCumulativeGPAPDF } from "@/lib/pdfExport";
+import { EmailReportButton } from "@/components/shared/EmailReportButton";
 
 interface SemesterResult {
   semester: string;
@@ -34,7 +35,7 @@ export function ResultsStep({
   programYears = 4,
 }: ResultsStepProps) {
   const handleExportPDF = () => {
-    generateCumulativeGPAPDF({
+    return generateCumulativeGPAPDF({
       results: semesterResults,
       averageNumeric,
       letterGrade,
@@ -79,6 +80,13 @@ export function ResultsStep({
           <FileDown className="mr-2 h-4 w-4" />
           Export PDF Report
         </Button>
+        <EmailReportButton
+          onDownload={handleExportPDF}
+          reportTitle="Cumulative ECTS GPA Report"
+          gradeSummary={`ECTS ${letterGrade} (${averageNumeric.toFixed(2)}), ${classification}`}
+          institution={universityName}
+          className="w-full"
+        />
         <Button onClick={onReset} variant="outline" className="w-full">
           <RotateCcw className="mr-2 h-4 w-4" />
           Start New Calculation

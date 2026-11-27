@@ -35,7 +35,7 @@ export const Header = ({ onConverterClick, onHowItWorksClick }: HeaderProps) => 
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
             <GraduationCap className="h-7 w-7 text-primary" />
-            <span className="font-bold text-lg">Grades to ECTS</span>
+            <span className="font-bold text-lg">ECTS Bridger</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-6" aria-label="Main navigation">

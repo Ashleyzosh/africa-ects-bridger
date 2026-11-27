@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { AlertCircle, Info, Calculator, Award, Download, FileText } from "lucide-react";
-import { getGradingScaleByUniversity, COUNTRIES } from "@/data/gradingData";
+import { getGradingScaleByUniversity, getUniversityById, COUNTRIES } from "@/data/gradingData";
+import { EmailReportButton } from "@/components/shared/EmailReportButton";
 import { convertToECTS, ConversionResult } from "@/lib/conversionEngine";
 import { CountryUniversitySelector } from "@/components/shared/CountryUniversitySelector";
 import { generateGradeConversionPDF } from "@/lib/pdfExport";
@@ -43,6 +44,18 @@ export function GradeConverter() {
     } catch (err: any) {
       setError(err.message);
     }
+  };
+
+  const universityLabel = getUniversityById(selectedUniversity)?.name || selectedUniversity;
+
+  const downloadPDF = () => {
+    const countryData = COUNTRIES.find(c => c.code === selectedCountry || c.id === selectedCountry);
+    return generateGradeConversionPDF({
+      result: result!,
+      universityName: universityLabel,
+      countryName: countryData?.name || selectedCountry,
+      studentGrade: inputGrade,
+    });
   };
 
   const handleCountryChange = (value: string) => {
@@ -130,24 +143,25 @@ export function GradeConverter() {
                   <Award className="h-5 w-5 text-primary" />
                   <CardTitle className="text-lg">ECTS Conversion Result</CardTitle>
                 </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    const countryData = COUNTRIES.find(c => c.code === selectedCountry || c.id === selectedCountry);
-                    generateGradeConversionPDF({
-                      result,
-                      universityName: selectedUniversity,
-                      countryName: countryData?.name || selectedCountry,
-                      studentGrade: inputGrade
-                    });
-                  }}
-                  className="gap-2"
-                >
-                  <Download className="h-4 w-4" />
-                  <span className="hidden sm:inline">Export PDF</span>
-                  <FileText className="h-4 w-4 sm:hidden" />
-                </Button>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={downloadPDF}
+                    className="gap-2"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span className="hidden sm:inline">Export PDF</span>
+                    <FileText className="h-4 w-4 sm:hidden" />
+                  </Button>
+                  <EmailReportButton
+                    onDownload={downloadPDF}
+                    reportTitle="Grade Conversion Report"
+                    gradeSummary={`ECTS ${result.ectsLetter} (${result.ectsNumeric})`}
+                    institution={universityLabel}
+                    className="h-9 px-3"
+                  />
+                </div>
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
